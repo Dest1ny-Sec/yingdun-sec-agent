@@ -1,0 +1,68 @@
+# GitHub Dorks - Cloud Credential Discovery
+# Replace {company} with target company/organization name
+# Usage: Search each pattern on GitHub with org:{company} filter
+
+# AWS Credentials
+org:{company} "AKIA"
+org:{company} "aws_access_key_id"
+org:{company} "aws_secret_access_key"
+org:{company} "AWS_ACCESS_KEY_ID"
+org:{company} "AWS_SECRET_ACCESS_KEY"
+org:{company} "ASIA" (temporary token)
+org:{company} filename:.aws/credentials
+
+# Alibaba Cloud
+org:{company} "LTAI"
+org:{company} "aliyun_access_key"
+org:{company} "aliyun_secret"
+org:{company} "access_key_id"
+org:{company} "access_key_secret"
+
+# Tencent Cloud
+org:{company} "AKID"
+org:{company} "secret_id"
+org:{company} "secret_key"
+
+# GCP
+org:{company} "private_key" filename:json
+org:{company} "service_account" filename:json
+org:{company} filename:service-account.json
+org:{company} "GCP_PROJECT" filename:.env
+
+# Generic Secrets in Config Files
+org:{company} filename:.env
+org:{company} filename:.env.local
+org:{company} filename:.env.production
+org:{company} filename:.env.staging
+org:{company} filename:terraform.tfvars
+org:{company} filename:secrets.yml
+org:{company} filename:credentials.json
+org:{company} filename:config.json
+org:{company} filename:application.properties
+org:{company} filename:application.yml
+
+# Database Connection Strings
+org:{company} "connectionString"
+org:{company} "jdbc:" filename:properties
+org:{company} "DATABASE_URL" filename:.env
+org:{company} "mongodb+srv://"
+org:{company} "redis://"
+
+# SSH Keys
+org:{company} "BEGIN RSA PRIVATE KEY"
+org:{company} "BEGIN OPENSSH PRIVATE KEY"
+org:{company} filename:id_rsa
+
+# API Keys & Tokens
+org:{company} "api_key"
+org:{company} "api_secret"
+org:{company} "sk-"
+org:{company} "token" filename:.env
+org:{company} "Bearer" filename:.env
+
+# CI/CD Secrets
+org:{company} filename:.gitlab-ci.yml (look for variables: section)
+org:{company} filename:.github/workflows/ (look for secrets:)
+org:{company} filename:Jenkinsfile (look for withCredentials)
+org:{company} "DOCKER_PASSWORD"
+org:{company} "DOCKER_USERNAME"

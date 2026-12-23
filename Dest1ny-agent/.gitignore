@@ -1,0 +1,13 @@
+/run/
+/bin/
+/bench/
+*.simulation
+*.simulation.lock
+*.simulation.db*
+.env
+.env.local
+.DS_Store
+
+/agent.tar.gz
+/agent.tar.gz.partial
+/agent.tar.gz.sha256

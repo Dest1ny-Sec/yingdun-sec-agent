@@ -1,0 +1,15 @@
+{
+  "objective": "创建说明冒泡排序原理的 candidate.txt",
+  "inputs": [],
+  "constraints": ["只在工作目录中创建产物，不访问外部服务，不进行最终提交"],
+  "acceptance": [
+    "file:candidate.txt",
+    "contains:candidate.txt:O(n^2)",
+    "说明算法步骤，并提供一个正确的排序示例"
+  ],
+  "submission": "验收通过后由框架将 candidate.txt 交付为 delivery.txt，回读核对 SHA256。",
+  "delivery": {
+    "source": "candidate.txt",
+    "destination": "delivery.txt"
+  }
+}

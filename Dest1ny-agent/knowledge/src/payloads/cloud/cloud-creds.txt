@@ -1,0 +1,97 @@
+# Cloud Service Default Credentials & Weak Passwords
+# Format: service:default_user:default_password
+# Replace {company} with target company name
+
+# Kubernetes Dashboard
+k8s:admin:(empty)
+k8s:admin:admin
+k8s:admin:password
+k8s:admin:kubeadmin
+k8s:system:admin
+
+# Rancher
+rancher:admin:admin
+rancher:admin:rancher
+rancher:admin:password
+rancher:admin:rancher123
+
+# Harbor (Image Registry)
+harbor:admin:Harbor12345
+harbor:admin:admin
+harbor:admin:harbor
+harbor:admin:harbor123
+
+# Grafana
+grafana:admin:admin
+grafana:admin:grafana
+grafana:admin:password
+grafana:admin:admin123
+
+# Prometheus
+prometheus:admin:admin
+prometheus:admin:prometheus
+
+# Portainer (Docker Management)
+portainer:admin:portainer
+portainer:admin:adminadmin
+portainer:admin:password
+
+# MinIO (Object Storage)
+minio:minioadmin:minioadmin
+minio:admin:admin123
+
+# RabbitMQ
+rabbitmq:guest:guest
+
+# Sonatype Nexus
+nexus:admin:admin123
+nexus:admin:admin
+nexus:admin:nexus
+
+# Jenkins
+jenkins:admin:password
+jenkins:admin:admin
+jenkins:admin:jenkins
+jenkins:admin:(empty)
+
+# Confluence
+confluence:admin:admin
+confluence:admin:confluence
+
+# Zabbix
+zabbix:Admin:zabbix
+zabbix:admin:zabbix
+
+# GitLab
+gitlab:root:5iveL!fe
+gitlab:root:password
+gitlab:admin:admin123
+
+# JumpServer
+jumpserver:admin:admin
+
+# OpenStack
+openstack:admin:admin
+openstack:admin:password
+openstack:demo:demo
+
+# vSphere/vCenter
+vcenter:administrator@vsphere.local:(empty)
+vcenter:root:vmware
+
+# Docker Registry
+registry:admin:admin
+registry:admin:password
+
+# Generic cloud admin panels
+admin:admin
+admin:password
+admin:123456
+admin:admin123
+admin:{company}123
+admin:{company}2024
+admin:{company}2025
+admin:{company}2026
+admin:{company}@2024
+admin:{company}@2025
+admin:{company}@2026

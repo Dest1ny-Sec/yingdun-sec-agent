@@ -1,0 +1,65 @@
+# Subdomain Takeover - Cloud Service Fingerprints
+# Check if CNAME target service still exists
+# Usage: dig CNAME <subdomain> → check target → attempt registration
+
+# AWS S3 — 404 NoSuchBucket → can register bucket with same name
+# Check: curl -I https://<bucket>.s3.amazonaws.com/ → 404 + "NoSuchBucket"
+# Register: aws s3 mb s3://<bucket> --region <region>
+
+# AWS CloudFront — error page with "The request could not be satisfied"
+# Check: curl https://xxx.cloudfront.net/
+# Register: Create CloudFront distribution
+
+# AWS Elastic Beanstalk — "404 Not Found" or NXDOMAIN
+# Check: curl https://xxx.elasticbeanstalk.com/
+
+# Azure App Service — 404 Web App not found
+# Check: curl https://xxx.azurewebsites.net/
+# Register: az webapp create --name <app-name>
+
+# Azure Cloud Service — 404
+# Check: curl https://xxx.cloudapp.net/
+
+# Azure Traffic Manager — error page
+# Check: curl https://xxx.trafficmanager.net/
+
+# Azure Blob — 404
+# Check: curl https://<account>.blob.core.windows.net/
+
+# GCP App Engine — 404
+# Check: curl https://xxx.appspot.com/
+
+# GCP Firebase — "Site Not Found"
+# Check: curl https://xxx.firebaseapp.com/
+# Register: firebase init → deploy to project
+
+# Cloudflare Pages — "Project not found" or 404
+# Check: curl https://xxx.pages.dev/
+
+# Cloudflare Workers — 404 or 1101 "worker does not exist"
+# Check: curl https://xxx.workers.dev/
+
+# Heroku — "No such app"
+# Check: curl https://xxx.herokuapp.com/
+# Register: heroku create <app-name>
+
+# Surge.sh — "project not found"
+# Check: curl https://xxx.surge.sh/
+# Register: surge → use custom domain
+
+# Netlify — "Site not found" or redirect to netlify.com
+# Check: curl https://xxx.netlify.app/
+# Register: netlify sites:create
+
+# GitHub Pages — "There isn't a GitHub Pages site here"
+# Check: curl https://xxx.github.io/
+# This is NOT takeable (requires matching GitHub username)
+
+# Fastly — "Fastly error: unknown domain"
+# Check: curl https://xxx.global.ssl.fastly.net/
+
+# Shopify — "Sorry, this shop is currently unavailable"
+# Check: curl https://xxx.shopify.com/
+
+# Pantheon — 404
+# Check: curl https://xxx.gotpantheon.com/

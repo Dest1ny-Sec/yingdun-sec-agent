@@ -1,46 +1,26 @@
-# Binaries / build output
+# Dest1ny-agent — TSecBench 冲榜 agent
+
+# binaries / build output
 /bin/
-# dist/ is too broad — it ignores frontend/dist which IS committed.
-# (Go server falls back to "API only" without it.)
-# dist/
+Dest1ny-agent/destiny-agent
 
-# Release build output (created by scripts/build-release.sh) — kept local,
-# uploaded to GitHub Releases instead.
-dist-release/
+# go
+Dest1ny-agent/vendor/
 
-# Runtime data (SQLite DB, WAL, SHM)
-data/*.db
-data/*.db-wal
-data/*.db-shm
+# runtime state & artifacts (per-run state.json, board.db, tool output)
+Dest1ny-agent/**/state.json
+Dest1ny-agent/**/board.db
+Dest1ny-agent/**/board.db-*
+/data/
 
-# Secrets / local state
-.dhunter.tokens
+# secrets / local env
 .env
 .env.local
+*.key
 
-# Frontend
-frontend/node_modules/
-# frontend/dist/ is COMMITTED to the repo so users can install without Node.js.
-# (Go server falls back to "API only" without it.) Run `cd frontend && npm run
-# build` to refresh after editing frontend sources.
-# frontend/dist/
-
-# Python
-agents/.venv/
-__pycache__/
-*.pyc
-*.egg-info/
-
-# Logs / temp
-/tmp/
-nohup.out
+# logs
 *.log
+logs/
 
 # OS
 .DS_Store
-
-# runtime logs (agent.log / errors.log)
-logs/
-
-# playwright-mcp test artifacts
-.playwright-mcp/

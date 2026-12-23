@@ -1,0 +1,5 @@
+{
+  "execute": {"status": "ready", "result": "candidate", "checkpoint": "prepared"},
+  "verify":  {"status": "accepted", "checkpoint": "checked"},
+  "submit":  {"status": "submitted", "receipt": "verified destination"}
+}

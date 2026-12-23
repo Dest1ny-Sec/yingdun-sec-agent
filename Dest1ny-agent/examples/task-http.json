@@ -1,0 +1,22 @@
+{
+  "objective": "创建 candidate.txt，内容为 TASK_OK，并交付给指定 API。",
+  "inputs": [],
+  "constraints": ["Worker 只操作工作目录，不要自己向提交 API 发请求"],
+  "acceptance": ["contains:candidate.txt:TASK_OK"],
+  "submission": "框架通过配置的 API 交付已验收内容，查询并核验服务端回执。",
+  "delivery": {
+    "source": "candidate.txt",
+    "http": {
+      "url": "https://submission.example/submissions",
+      "lookup_url": "https://submission.example/submissions/{key}",
+      "token_env": "SUBMISSION_TOKEN",
+      "payload_field": "content",
+      "fields": {"task": "example-task"},
+      "success_path": "result.accepted",
+      "success_value": true,
+      "key_path": "result.idempotency_key",
+      "digest_path": "result.sha256",
+      "idempotent": true
+    }
+  }
+}

